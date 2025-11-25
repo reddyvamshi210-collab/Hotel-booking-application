@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Sri NR Grand Inn</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+<header class="top-bar">
+    <div class="container top-bar-inner">
+        <h1 class="hotel-name">Sri NR Grand Inn</h1>
+        <nav class="nav-links">
+    <a href="{{ url_for('index') }}">Home</a>
+    <a href="{{ url_for('book') }}">Book Room</a>
+    <a href="{{ url_for('owner_login') }}">Owner</a>
+    {% if session.get('owner_logged_in') %}
+        <a href="{{ url_for('logout') }}">Logout</a>
+    {% endif %}
+</nav>
+
+    </div>
+</header>
+
+<main class="container main-layout">
+    <!-- Left sidebar -->
+    <aside class="sidebar">
+        <h1>About Hotel</h1>
+        <p class="sidebar-text">
+            A clean and well-maintained hotel located in the heart of the city,
+            offering guests a comfortable and refreshing stay. Its central location
+            provides easy access to major attractions, shopping areas, and transportation,
+            making it a perfect choice for both business and leisure travelers.
+            With spotless rooms, friendly service, and modern amenities, the hotel ensures
+            a pleasant and worry-free experience for every guest.
+        </p>
+
+        <div class="sidebar-section">
+            <h3>Contact</h3>
+            <p><strong>Mobile:</strong><br>
+                <a href="tel:+919392211020">+91 93922 11020</a>
+            </p>
+            <p><strong>Email:</strong><br>
+                <a href="mailto:Srinrgrandinn@gmail.com">Srinrgrandinn@gmail.com</a>
+            </p>
+        </div>
+
+        <div class="sidebar-section">
+            <h3>Instagram</h3>
+            <p>
+                <a href="https://www.instagram.com/srinrgrandinn" target="_blank">
+                    @srinrgrandinn
+                </a>
+            </p>
+        </div>
+
+        <div class="sidebar-section">
+            <h3>Location</h3>
+            <p>Coordinates: 17.991785, 79.557243</p>
+            <div class="map-container">
+                <iframe
+                    src="https://www.google.com/maps?q=17.991785,79.557243&z=17&output=embed"
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+            <p>
+                <a href="https://www.google.com/maps?q=17.991785,79.557243"
+                   target="_blank">
+                    Open in Google Maps
+                </a>
+            </p>
+        </div>
+    </aside>
+
+    <!-- Main page content -->
+    <section class="main-content">
+        {% block content %}{% endblock %}
+    </section>
+</main>
+
+<footer class="footer">
+    <p>&copy; 2025 Sri NR Grand Inn. All rights reserved.</p>
+</footer>
+</body>
+</html>
+
+

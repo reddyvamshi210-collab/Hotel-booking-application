@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card">
+    <h2>Book a Room</h2>
+
+    {% if success %}
+        <div class="alert success">
+            Booking created successfully!
+        </div>
+
+        <div class="booking-summary">
+            <h3>Booking Details</h3>
+            <p><strong>Guest:</strong> {{ booking.guest_name }}</p>
+            <p><strong>Phone:</strong> {{ booking.guest_phone }}</p>
+            <p><strong>Floor:</strong> {{ booking.floor }}</p>
+            <p><strong>Room:</strong> {{ booking.room_code }}</p>
+            <p><strong>Price per night:</strong> ₹{{ booking.price }}</p>
+            <p><strong>Check-in:</strong> {{ booking.checkin }}</p>
+            <p><strong>Check-out:</strong> {{ booking.checkout }}</p>
+        </div>
+
+        <a href="{{ whatsapp_url }}" target="_blank" class="btn primary">
+            Send WhatsApp Confirmation to Owner
+        </a>
+        <a href="{{ url_for('book') }}" class="btn secondary">Book Another Room</a>
+    {% else %}
+        <form method="post" class="form">
+            <div class="form-group">
+                <label for="guest_name">Guest Name</label>
+                <input type="text" id="guest_name" name="guest_name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="guest_phone">Guest Phone</label>
+                <input type="tel" id="guest_phone" name="guest_phone" required>
+            </div>
+
+            <div class="form-group">
+                <label for="floor">Select Floor</label>
+                <select id="floor" name="floor" required>
+                    <option value="">-- Select Floor --</option>
+                    {% for floor, rooms_list in rooms.items() %}
+                        <option value="{{ floor }}">{{ floor }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="room_code">Select Room</label>
+                <select id="room_code" name="room_code" required>
+                    <option value="">-- Select Room --</option>
+                    {% for floor, floor_rooms in rooms.items() %}
+                        <optgroup label="{{ floor }}">
+                            {% for room in floor_rooms %}
+                                <option value="{{ room.code }}"
+                                        {% if room.code in unavailable_codes %}disabled{% endif %}>
+                                    {{ room.code }} - {{ room.type }} (₹{{ room.price }})
+                                    {% if room.code in unavailable_codes %} - NOT AVAILABLE{% endif %}
+                                </option>
+                            {% endfor %}
+                        </optgroup>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="checkin">Check-in Date</label>
+                <input type="date" id="checkin" name="checkin" required>
+            </div>
+
+            <div class="form-group">
+                <label for="checkout">Check-out Date</label>
+                <input type="date" id="checkout" name="checkout" required>
+            </div>
+
+            <button type="submit" class="btn primary">Confirm Booking</button>
+        </form>
+    {% endif %}
+</div>
+
+<div class="card">
+    <h3>Room Availability</h3>
+    <table class="table">
+        <thead>
+        <tr>
+            <th>Floor</th>
+            <th>Room</th>
+            <th>Type</th>
+            <th>Price (₹)</th>
+            <th>Status</th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for r in room_status %}
+            <tr>
+                <td>{{ r.floor }}</td>
+                <td>{{ r.code }}</td>
+                <td>{{ r.type }}</td>
+                <td>{{ r.price }}</td>
+                <td>
+                    {% if r.status == 'available' %}
+                        <span class="status available">Available</span>
+                    {% elif r.status == 'booked' %}
+                        <span class="status booked">Booked</span>
+                    {% elif r.status == 'occupied' %}
+                        <span class="status occupied">Occupied</span>
+                    {% endif %}
+                </td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

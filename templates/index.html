@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card">
+    <h2>Welcome to Sri NR Grand Inn</h2>
+    <p>
+        Experience a refreshing stay in our spacious, well-designed rooms and
+        party halls, perfect for families, business travelers, and events.
+    </p>
+
+    <div class="button-row">
+        <a href="{{ url_for('book') }}" class="btn primary">Book a Room</a>
+        <a href="{{ url_for('owner_login') }}" class="btn secondary">Owner Login</a>
+    </div>
+</div>
+
+<div class="card">
+    <h3>Room Photos</h3>
+    <div class="photo-grid">
+        <div class="photo-item">
+            <img src="{{ url_for('static', filename='images/room1.jpg') }}"
+                 alt="Sri NR Grand Inn Room">
+        </div>
+        <!-- You can duplicate this block for more photos (room2.jpg, etc.) -->
+        <!--
+        <div class="photo-item">
+            <img src="{{ url_for('static', filename='images/room2.jpg') }}" alt="Room 2">
+        </div>
+        -->
+    </div>
+</div>
+{% endblock %}

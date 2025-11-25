@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card">
+    <h2>Owner Panel – All Bookings</h2>
+
+    {% if bookings %}
+        <table class="table">
+            <thead>
+            <tr>
+                <th>#</th>
+                <th>Guest</th>
+                <th>Phone</th>
+                <th>Floor</th>
+                <th>Room</th>
+                <th>Price (₹)</th>
+                <th>Check-in</th>
+                <th>Check-out</th>
+                <th>Created At</th>
+            </tr>
+            </thead>
+            <tbody>
+            {% for b in bookings %}
+                <tr>
+                    <td>{{ loop.index }}</td>
+                    <td>{{ b.guest_name }}</td>
+                    <td>{{ b.guest_phone }}</td>
+                    <td>{{ b.floor }}</td>
+                    <td>{{ b.room_code }}</td>
+                    <td>{{ b.price }}</td>
+                    <td>{{ b.checkin }}</td>
+                    <td>{{ b.checkout }}</td>
+                    <td>{{ b.timestamp }}</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>No bookings yet.</p>
+    {% endif %}
+</div>
+
+<div class="card">
+    <h2>Room Control Panel</h2>
+    <p>Change each room status: <strong>Available</strong>, <strong>Booked</strong>, or <strong>Occupied</strong>.</p>
+
+    <form method="post">
+        {% for floor, rooms in rooms_by_floor.items() %}
+            <h3>{{ floor }}</h3>
+            <div class="room-grid">
+                {% for r in rooms %}
+                    <div class="room-card {{ r.status }}">
+                        <div class="room-code">{{ r.code }}</div>
+                        <div class="room-type">{{ r.type }}</div>
+                        <div class="room-price">₹{{ r.price }}</div>
+                        <div class="room-status-label">
+                            {{ r.status|capitalize }}
+                        </div>
+                        <div class="room-select">
+                            <label>Status</label>
+                            <select name="status_{{ r.code }}">
+                                <option value="available" {% if r.status == 'available' %}selected{% endif %}>Available</option>
+                                <option value="booked" {% if r.status == 'booked' %}selected{% endif %}>Booked</option>
+                                <option value="occupied" {% if r.status == 'occupied' %}selected{% endif %}>Occupied</option>
+                            </select>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endfor %}
+
+        <button type="submit" class="btn primary" style="margin-top:16px;">
+            Save Room Status
+        </button>
+    </form>
+</div>
+{% endblock %}
